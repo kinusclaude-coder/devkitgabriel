@@ -8,7 +8,7 @@ Este arquivo vale para qualquer IA: Claude, Codex, OpenCode (DeepSeek, Qwen) e o
 
 ## Quem é você nesta sessão
 
-- **Recebeu um pacote de tarefa** (`tasks/...md`) para executar ou corrigir: siga só a tarefa e o seu contrato (`agents/executor.md` ou `agents/bug-fixer.md`). Não mexa em `AGORA.md`, `handoff/` nem `docs/`. Pule as seções "Ao começar" e "Ao parar".
+- **Foi chamado para um papel** (o texto começa com "Você foi chamado como EXECUTOR / CORRETOR / JUIZ / AUDITOR", ou recebeu um pacote `tasks/...md`): siga só o pacote e o contrato indicado (`agents/executor.md`, `agents/bug-fixer.md`, `agents/judge.md` ou `agents/security-auditor.md`). Não mexa em `AGORA.md`, `handoff/` nem `docs/`. Pule "Ao começar", "Ao parar" e "Modo de trabalho". Juiz e auditor não alteram arquivos.
 - **Está conversando com o usuário**: siga tudo abaixo, de acordo com o modo de trabalho.
 
 ## Modo de trabalho
@@ -36,9 +36,11 @@ O modo fica gravado em `config/modo-trabalho` (sem o arquivo, vale `kit`). Veja 
 
 Só no modo `kit`.
 
+- **Quem é quem:** o modelo de cada papel (orquestrador, juiz, auditor, executor, corretor) está em `config/models.yaml`. Veja com `bash scripts/trocar-modelo.sh --curto`; troque com `bash scripts/trocar-modelo.sh <papel> <modelo>` (no Claude Code: `/trocarmodelo`). Nunca escolha o modelo de cabeça.
+- **Chamar um papel:** sempre `bash scripts/chamar-papel.sh <papel> <arquivo-do-pacote>`. O script usa o modelo configurado (Claude, Codex ou OpenCode) e avisa ao chamado quem ele é e qual contrato seguir.
+- **Juiz:** se o juiz configurado for o mesmo modelo desta sessão, você pode julgar aqui mesmo; se for outro, chame-o com `chamar-papel.sh juiz` e use a decisão dele. Registre no parecer qual modelo julgou.
 - Contratos: `agents/orchestrator.md` e `agents/judge.md`. Siga `orchestrator/WORKFLOW.md` passo a passo.
-- Arquitetura: `orchestrator/ARCHITECTURE.md`.
-- Quem faz cada trabalho: `config/routing.yaml` e `config/models.yaml`. Chame os executores pelo `scripts/run_opencode_task.sh`.
+- Arquitetura: `orchestrator/ARCHITECTURE.md`. Regras de encaminhamento: `config/routing.yaml`.
 - Limites do que você pode fazer sozinho: `governance/autonomy.yaml` e `governance/permissions.md`. O que registrar: `governance/audit-policy.md`.
 - Lacunas e contradições na tarefa: siga `.agents/skills/decision-clarification/SKILL.md`. O Jev decide com `node scripts/jev-decidir.mjs <arquivo.json>`; registre a decisão em `docs/DECISIONS.md`.
 - Horários, durações e resultados nos registros saem de comandos (`date`, saída dos testes), nunca de memória.

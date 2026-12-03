@@ -5,11 +5,11 @@
 3. Compare requested outcome with current project plan.
 4. **Checagem de contradições (obrigatória, sempre):** liste cada item de "No escopo" e cada critério de aceitação e confira se alguma restrição, regra ou ferramenta disponível impede cumpri-lo. Registre o resultado, mesmo que seja "nenhuma contradição". Se houver contradição ou outra dúvida importante, use `decision-clarification` (Jev). Nunca repasse ao executor uma exigência que ele não consegue cumprir.
 5. Create a task file using `templates/TASK-TEMPLATE.md`.
-6. Route the task to the executor.
+6. Route the task to the executor: `bash scripts/chamar-papel.sh executor tasks/<TASK-ID>.md` (o modelo vem de `config/models.yaml`).
 7. Run deterministic checks.
-8. If checks fail, call the bug fixer through `scripts/run_opencode_task.sh`, with a maximum of two repair attempts by default.
-9. If risk is high, call the security auditor.
-10. Ask the judge for independent review.
+8. If checks fail, call the bug fixer: `bash scripts/chamar-papel.sh corretor <pacote>`, with a maximum of two repair attempts by default.
+9. If risk is high, call the security auditor: `bash scripts/chamar-papel.sh auditor <pacote>`.
+10. Ask the judge for independent review: se o juiz configurado for outro modelo, `bash scripts/chamar-papel.sh juiz <pacote>`; se for o desta sessão, julgue aqui.
 11. Accept, reject, queue a user question, or stop on policy.
 12. Update project state and audit log. Horários e durações vêm de `date` e dos registros; nunca de memória.
 13. Rode `scripts/checkpoint.sh "<TASK-ID>"` e atualize `AGORA.md` (próximo passo de até 2 minutos, onde parei, feito).
