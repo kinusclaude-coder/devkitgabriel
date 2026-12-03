@@ -13,7 +13,7 @@ case "${1:-}" in
   "") ;;
   *) echo "Use: $0 [direto|kit]" >&2; exit 2 ;;
 esac
-modo="$(tr -d '[:space:]' < "$ARQ" 2>/dev/null || true)"
+modo=""; [ -f "$ARQ" ] && modo="$(tr -d "[:space:]" < "$ARQ")"
 if [ "$modo" = "direto" ]; then
   echo "MODO DE TRABALHO: direto (a IA desta sessão faz o trabalho sozinha; sem orquestrador, juiz, executores nem Jev)"
 else
