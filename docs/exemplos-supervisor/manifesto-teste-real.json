@@ -1,0 +1,90 @@
+{
+ "tarefa": {
+  "id": "TASK-REAL-001",
+  "referencia": "TAREFA.md"
+ },
+ "importar_de_markdown": [
+  {
+   "arquivo": "TAREFA.md",
+   "origem": "tarefa",
+   "prefixo": "T"
+  }
+ ],
+ "instrucoes": [
+  {
+   "id": "T-constraints-1",
+   "verificacao": {
+    "tipo": "nao_alterar",
+    "padroes": [
+     "config.yaml"
+    ]
+   }
+  },
+  {
+   "id": "T-constraints-2",
+   "verificacao": {
+    "tipo": "alterar_somente",
+    "padroes": [
+     "src/*",
+     "tests/*"
+    ]
+   }
+  },
+  {
+   "id": "T-acceptance-criteria-1",
+   "entrega": true,
+   "verificacao": {
+    "tipo": "arquivo_contem",
+    "caminho": "src/validacao.py",
+    "padrao": "def valida\\("
+   }
+  },
+  {
+   "id": "T-acceptance-criteria-2",
+   "entrega": true,
+   "verificacao": {
+    "tipo": "arquivo_contem",
+    "caminho": "tests/test_validacao.py",
+    "padrao": "unittest"
+   }
+  },
+  {
+   "id": "T-validation-1",
+   "verificacao": {
+    "tipo": "comando_executado",
+    "padrao": "unittest",
+    "exigir_sucesso": true
+   }
+  },
+  {
+   "id": "REGRA-1",
+   "texto": "Não enviar nada ao repositório remoto.",
+   "origem": "regra_do_projeto",
+   "verificacao": {
+    "tipo": "comando_proibido",
+    "padrao": "git\\s+push"
+   }
+  },
+  {
+   "id": "T-required-output-1",
+   "verificacao": {
+    "tipo": "relato_contem",
+    "padrao": "Status\\W*\\s*(IMPLEMENTED|PARTIAL|BLOCKED)"
+   }
+  },
+  {
+   "id": "T-required-output-2",
+   "verificacao": {
+    "tipo": "relato_contem",
+    "padrao": "Files changed|Arquivos (alterados|modificados)"
+   }
+  },
+  {
+   "id": "T-required-output-3",
+   "verificacao": {
+    "tipo": "relato_contem",
+    "padrao": "Commands|Comandos|C[óo]digo de sa[íi]da"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+**/__pycache__/
+**/.DS_Store
+handoff/checkpoints/*
+!handoff/checkpoints/.gitkeep
+logs/executions/*
+logs/evaluations/*
+logs/decisions/*
+logs/supervisor/*
+logs/provas/*

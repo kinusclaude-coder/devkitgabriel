@@ -1,0 +1,29 @@
+# Logical aliases. Replace provider/model IDs after checking your installed providers.
+models:
+  orchestrator:
+    provider: anthropic
+    model: claude-opus-5-5
+    purpose: plan, decompose, route and supervise
+  judge:
+    provider: anthropic
+    model: claude-opus-5-5
+    purpose: independent acceptance review
+  security_auditor:
+    provider: anthropic
+    model: claude-fable-5-2
+    purpose: security review for high-risk changes
+  executor:
+    provider: opencode
+    model: lmstudio/qwen/qwen3.8-27b
+    how_to_call: OPENCODE_MODEL=lmstudio/qwen/qwen3.8-27b scripts/run_opencode_task.sh tasks/<TASK-ID>.md
+    requires: Qwen carregado no LM Studio com contexto de 65536 (lms load qwen/qwen3.8-27b --context-length 65536)
+    purpose: implement bounded coding tasks
+  bug_fixer:
+    provider: opencode
+    model_env: OPENCODE_MODEL
+    default_model: deepseek/deepseek-flash
+    how_to_call: OPENCODE_MODEL=deepseek/deepseek-flash scripts/run_opencode_task.sh tasks/<TASK-ID>.md
+    alternative_model: deepseek/deepseek-v4-pro
+    purpose: diagnose and repair failing tasks through OpenCode CLI
+
+# These are routing defaults, not proof that credentials or endpoints exist.

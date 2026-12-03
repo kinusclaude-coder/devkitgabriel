@@ -1,0 +1,15 @@
+routing:
+  default_executor: executor
+  on_test_failure: bug_fixer
+  after_repair: judge
+  on_high_security_risk: security_auditor
+  on_material_unknown: decision_clarification
+  on_tool_or_provider_limitation: safe_model_fallback
+  on_safety_refusal: stop_and_explain
+
+rules:
+  - "Do not route a prohibited request to another model."
+  - "Do not treat a model's self-report as validation evidence."
+  - "Do not retry indefinitely; use bounded repair attempts."
+  - "Escalate after max_repair_attempts."
+max_repair_attempts: 2

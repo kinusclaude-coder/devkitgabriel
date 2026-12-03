@@ -1,0 +1,66 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SUPERVISOR_EVENTOS=\"$CLAUDE_PROJECT_DIR/.supervisor/eventos.jsonl\" python3 \"$CLAUDE_PROJECT_DIR/supervisor/ganchos/registrar_evento.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

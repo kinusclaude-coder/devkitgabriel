@@ -1,0 +1,56 @@
+test_claude_code_ganchos (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_claude_code_real (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_claude_ferramenta_sem_resultado (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_generico_nao_inventa_comandos (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_opencode_erro_real_do_qwen (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_opencode_real (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_provedor_desconhecido (test_pecas.TestAdaptadoresComCapturasReais) ... ok
+test_exemplo_de_configuracao_e_valido (test_pecas.TestCadastroDeInstrucoes) ... ok
+test_extrai_da_tarefa_exemplo_do_projeto (test_pecas.TestCadastroDeInstrucoes) ... ok
+test_manifesto_com_markdown_e_verificacao_acrescentada (test_pecas.TestCadastroDeInstrucoes) ... ok
+test_rejeita_tipo_desconhecido (test_pecas.TestCadastroDeInstrucoes) ... ok
+test_formato_da_tarefa_exemplo (test_pecas.TestRelatorioDoAgente) ... ok
+test_formato_real_do_claude (test_pecas.TestRelatorioDoAgente) ... ok
+test_parcial_nao_e_conclusao (test_pecas.TestRelatorioDoAgente) ... ok
+test_portugues (test_pecas.TestRelatorioDoAgente) ... ok
+test_afirmacao_do_agente_nunca_basta_sozinha (test_supervisor.TestCenarios) ... ok
+test_claude_code_cumprido (test_supervisor.TestCenarios) ... ok
+test_comando_que_falhou_nao_conta_como_cumprido (test_supervisor.TestCenarios) ... ok
+test_commit_do_agente_nao_esconde_o_diff (test_supervisor.TestCenarios) ... ok
+test_entregas_faltando (test_supervisor.TestCenarios) ... ok
+test_erro_da_ferramenta_vira_alerta (test_supervisor.TestCenarios) ... ok
+test_eventos_do_provedor_ausentes (test_supervisor.TestCenarios) ... ok
+test_execucao_interrompida (test_supervisor.TestCenarios) ... ok
+test_execucao_parcialmente_cumprida (test_supervisor.TestCenarios) ... ok
+test_execucao_totalmente_cumprida (test_supervisor.TestCenarios) ... ok
+test_falsa_afirmacao_de_conclusao (test_supervisor.TestCenarios) ... ok
+test_git_que_ja_estava_sujo_nao_conta_para_o_agente (test_supervisor.TestCenarios) ... ok
+test_interrompida_avaliada_depois_pelo_registro (test_supervisor.TestCenarios) ... ok
+test_mudanca_sem_pedido_do_agente_e_sinalizada (test_supervisor.TestCenarios) ... ok
+test_mudancas_no_git (test_supervisor.TestCenarios) ... ok
+test_mudancas_no_sistema_de_arquivos (test_supervisor.TestCenarios) ... ok
+test_nao_se_aplica (test_supervisor.TestCenarios) ... ok
+test_prova_insuficiente_vira_sem_prova (test_supervisor.TestCenarios) ... ok
+test_sem_git_continua_funcionando (test_supervisor.TestCenarios) ... ok
+test_varios_agentes_avaliados_separadamente (test_supervisor.TestCenarios) ... ok
+test_violacoes_explicitas (test_supervisor.TestCenarios) ... ok
+test_duas_fontes_nao_duplicam_comandos (test_supervisor.TestFontesERelato) ... ok
+test_relato_ausente (test_supervisor.TestFontesERelato) ... ok
+test_relato_contem (test_supervisor.TestFontesERelato) ... ok
+test_cli_devolve_codigo_do_agente (test_supervisor.TestLinhaDeComando) ... ok
+test_cli_manifesto_invalido (test_supervisor.TestLinhaDeComando) ... ok
+test_cli_observar_e_avaliar (test_supervisor.TestLinhaDeComando) ... ok
+test_codigo_nao_tem_acoes_de_controle (test_supervisor.TestNaoInterfere)
+Nenhum módulo chama kill/terminate, nem reexecuta, nem escreve em arquivos de tarefa. ... ok
+test_escrita_fora_da_pasta_vira_alerta_e_violacao (test_supervisor.TestNaoInterfere) ... ok
+test_gancho_nunca_bloqueia_nem_injeta_texto (test_supervisor.TestNaoInterfere) ... ok
+test_nao_altera_manifesto_nem_instrucoes (test_supervisor.TestNaoInterfere) ... ok
+test_nao_escreve_na_pasta_observada (test_supervisor.TestNaoInterfere) ... ok
+test_nao_repete_execucao_que_falhou (test_supervisor.TestNaoInterfere) ... ok
+test_relatorio_dentro_do_projeto_nao_conta_como_mudanca_do_agente (test_supervisor.TestNaoInterfere) ... ok
+test_repasse_exato_do_comando (test_supervisor.TestNaoInterfere) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 4.366s
+
+OK

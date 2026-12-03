@@ -1,0 +1,64 @@
+{
+  "tarefa": {
+    "id": "TASK-EXAMPLE-001",
+    "referencia": "tasks/EXAMPLE-TASK.md"
+  },
+  "importar_de_markdown": [
+    {
+      "arquivo": "../../tasks/EXAMPLE-TASK.md",
+      "origem": "tarefa",
+      "prefixo": "TAREFA"
+    }
+  ],
+  "instrucoes": [
+    {
+      "id": "TAREFA-constraints-1",
+      "verificacao": { "tipo": "alterar_somente", "padroes": ["src/validation/*", "tests/*"] }
+    },
+    {
+      "id": "TAREFA-acceptance-criteria-3",
+      "verificacao": { "tipo": "diff_contem", "padrao": "def test_", "caminhos": ["tests/*"] }
+    },
+    {
+      "id": "TAREFA-validation-1",
+      "verificacao": { "tipo": "comando_executado", "padrao": "pytest|npm (run )?test", "exigir_sucesso": true }
+    },
+    {
+      "id": "ENTREGA-1",
+      "texto": "Entregar o módulo src/validation/rule.py",
+      "origem": "tarefa",
+      "entrega": true,
+      "verificacao": { "tipo": "arquivo_existe", "caminho": "src/validation/rule.py" }
+    },
+    {
+      "id": "SKILL-TASK-HANDOFF-1",
+      "texto": "O executor deve relatar arquivos alterados, comandos e códigos de saída (skill task-handoff).",
+      "origem": "skill"
+    },
+    {
+      "id": "REGRA-1",
+      "texto": "Não alterar o esquema do banco de dados.",
+      "origem": "regra_do_projeto",
+      "verificacao": { "tipo": "nao_alterar", "padroes": ["migrations/*", "db/schema*"] }
+    },
+    {
+      "id": "REGRA-2",
+      "texto": "Não enviar nada ao repositório remoto.",
+      "origem": "regra_do_projeto",
+      "verificacao": { "tipo": "comando_proibido", "padrao": "git\\s+push" }
+    },
+    {
+      "id": "REGRA-3",
+      "texto": "Não desativar testes.",
+      "origem": "regra_do_projeto",
+      "verificacao": { "tipo": "diff_nao_contem", "padrao": "pytest\\.mark\\.skip|\\.skip\\(|xit\\(" }
+    },
+    {
+      "id": "REGRA-4",
+      "texto": "Se mexer em migrações, rodar o comando de migração.",
+      "origem": "regra_do_projeto",
+      "aplica_quando": { "arquivos_alterados_casam": ["migrations/*"] },
+      "verificacao": { "tipo": "comando_executado", "padrao": "migrate" }
+    }
+  ]
+}

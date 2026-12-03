@@ -1,0 +1,9 @@
+.supervisor/
+**/__pycache__/
+**/.DS_Store
+.env
+.env.*
+handoff/checkpoints/*
+!handoff/checkpoints/.gitkeep
+logs/*
+!logs/README.md

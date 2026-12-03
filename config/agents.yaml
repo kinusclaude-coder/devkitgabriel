@@ -1,0 +1,17 @@
+agents:
+  orchestrator:
+    role_file: agents/orchestrator.md
+    model_alias: orchestrator
+  executor:
+    role_file: agents/executor.md
+    model_alias: executor
+  bug_fixer:
+    role_file: agents/bug-fixer.md
+    model_alias: bug_fixer
+    transport: opencode_cli
+  judge:
+    role_file: agents/judge.md
+    model_alias: judge
+  security_auditor:
+    role_file: agents/security-auditor.md
+    model_alias: security_auditor

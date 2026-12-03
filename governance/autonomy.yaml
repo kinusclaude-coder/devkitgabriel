@@ -1,0 +1,25 @@
+autonomy:
+  automatic:
+    - inspect_repository
+    - read_project_docs
+    - create_or_update_task_packets
+    - edit_files_within_task_scope
+    - run_tests_and_static_checks
+    - perform_reversible_local_changes
+    - create_checkpoints
+    - route_tasks_between_configured_agents
+  requires_user_decision:
+    - change_business_rules
+    - destructive_data_migration
+    - delete_user_data_or_backups
+    - deploy_to_production
+    - spend_money_or_change_paid_service_tier
+    - expose_private_data
+    - change_authentication_or_authorization_policy
+    - irreversible_external_action
+  stop_conditions:
+    - safety_policy_refusal
+    - suspected_secret_exposure
+    - data_integrity_uncertainty
+    - critical_security_finding
+    - repeated_failure_after_repair_limit

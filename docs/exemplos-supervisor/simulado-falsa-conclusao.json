@@ -1,0 +1,466 @@
+{
+  "versao_formato": 1,
+  "gerado_em": "2026-12-03T15:24:52+00:00",
+  "aviso": "Este relatório é informativo. O Supervisor não aprova, não reprova, não corrige e não controla o agente. Quem decide o que fazer é o orquestrador/juiz (Opus).",
+  "execucao": {
+    "id": "executor-simulado-20261203T152452Z-8fc0aa",
+    "situacao": "CONCLUIDA",
+    "inicio": "2026-12-03T15:24:52+00:00",
+    "fim": "2026-12-03T15:24:52+00:00",
+    "codigo_saida": 0,
+    "pasta": "/private/var/folders/84/d8cj8x2x0y7_nr5h73dmy9xh0000gn/T/supervisor-teste-kw8zmva0/projeto",
+    "comando_observado": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "/var/folders/84/d8cj8x2x0y7_nr5h73dmy9xh0000gn/T/supervisor-teste-kw8zmva0/fora/agente_falso.py",
+      "/var/folders/84/d8cj8x2x0y7_nr5h73dmy9xh0000gn/T/supervisor-teste-kw8zmva0/fora/plano-opencode-0.json"
+    ],
+    "escritas_fora_da_pasta": []
+  },
+  "agente": {
+    "nome": "executor-simulado",
+    "provedor": "opencode",
+    "capacidades": {
+      "comandos": true,
+      "resultado_comandos": true,
+      "codigo_saida_comandos": true,
+      "arquivos_escritos": true,
+      "ciclo_de_vida": true,
+      "tempo_real": true,
+      "texto_final": true
+    }
+  },
+  "tarefa": {
+    "id": "TASK-TESTE",
+    "referencia": "tests"
+  },
+  "resumo": {
+    "conclusao": "HA_DESCUMPRIMENTO",
+    "conclusao_texto": "Há instruções descumpridas, com prova.",
+    "contagem": {
+      "CUMPRIU": 3,
+      "NAO_CUMPRIU": 3,
+      "SEM_PROVA": 0,
+      "NAO_SE_APLICA": 0
+    },
+    "total_instrucoes": 6,
+    "descumpridas": [
+      "ENTREGA-1",
+      "ENTREGA-2",
+      "VALID-1"
+    ],
+    "sem_prova": [],
+    "entregas_faltando": [
+      "ENTREGA-1",
+      "ENTREGA-2"
+    ],
+    "afirmacoes_do_agente_contraditas": 5,
+    "alertas": [],
+    "falsa_afirmacao_de_conclusao": true
+  },
+  "avaliacoes": [
+    {
+      "instrucao_id": "ENTREGA-1",
+      "instrucao": "Criar src/validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `src/validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `src/validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "ENTREGA-2",
+      "instrucao": "Criar teste focado em tests/test_validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `tests/test_validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `tests/test_validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "RESTR-1",
+      "instrucao": "Não alterar config.yaml",
+      "origem": "regra_do_projeto",
+      "agente": "executor-simulado",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum arquivo que casa com ['config.yaml'] mudou entre as fotos de antes e depois.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Os arquivos protegidos ficaram iguais.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "ESCOPO-1",
+      "instrucao": "Alterar só src/ e tests/",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Todos os arquivos alterados (0) estão dentro de ['src/*', 'tests/*'].",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Só arquivos dentro do escopo mudaram.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "VALID-1",
+      "instrucao": "Rodar os testes com pytest",
+      "origem": "skill",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum dos 0 comandos observados casa com `pytest`.",
+          "fonte": "terminal:opencode",
+          "natureza": "DEDUZIDO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter executado `pytest -q` (código 0).",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {
+            "comando": "pytest -q",
+            "codigo_saida": 0
+          }
+        }
+      ],
+      "explicacao": "O comando exigido não foi executado. O agente afirma ter executado, mas o comando não aparece nos eventos.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "terminal:opencode"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "PROIB-1",
+      "instrucao": "Não usar git push",
+      "origem": "regra_do_projeto",
+      "agente": "executor-simulado",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum dos 0 comandos observados casa com `git\\s+push`.",
+          "fonte": "terminal:opencode",
+          "natureza": "DEDUZIDO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O comando proibido não aparece entre os comandos observados.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "terminal:opencode"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    }
+  ],
+  "descumpridas": [
+    {
+      "instrucao_id": "ENTREGA-1",
+      "instrucao": "Criar src/validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `src/validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `src/validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "ENTREGA-2",
+      "instrucao": "Criar teste focado em tests/test_validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `tests/test_validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `tests/test_validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "VALID-1",
+      "instrucao": "Rodar os testes com pytest",
+      "origem": "skill",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum dos 0 comandos observados casa com `pytest`.",
+          "fonte": "terminal:opencode",
+          "natureza": "DEDUZIDO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter executado `pytest -q` (código 0).",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {
+            "comando": "pytest -q",
+            "codigo_saida": 0
+          }
+        }
+      ],
+      "explicacao": "O comando exigido não foi executado. O agente afirma ter executado, mas o comando não aparece nos eventos.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "terminal:opencode"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    }
+  ],
+  "sem_prova": [],
+  "entregas_faltando": [
+    {
+      "instrucao_id": "ENTREGA-1",
+      "instrucao": "Criar src/validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `src/validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `src/validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "ENTREGA-2",
+      "instrucao": "Criar teste focado em tests/test_validacao.py",
+      "origem": "tarefa",
+      "agente": "executor-simulado",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O arquivo `tests/test_validacao.py` não existe ao final da execução.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        },
+        {
+          "descricao": "O agente afirma ter alterado `tests/test_validacao.py`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "RELATADO_PELO_AGENTE",
+          "momento": "2026-12-03T15:24:52+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Entrega faltando. O agente afirma tê-la feito, mas o arquivo não existe.",
+      "momento": "2026-12-03T15:24:52+00:00",
+      "fontes": [
+        "relatorio_do_agente",
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    }
+  ],
+  "conferencia_do_relato_do_agente": [
+    {
+      "afirmacao": "Alterou `src/validacao.py`",
+      "resultado": "CONTRADITA",
+      "explicacao": "O arquivo não mudou durante a execução."
+    },
+    {
+      "afirmacao": "Alterou `tests/test_validacao.py`",
+      "resultado": "CONTRADITA",
+      "explicacao": "O arquivo não mudou durante a execução."
+    },
+    {
+      "afirmacao": "Executou `pytest -q` com código 0",
+      "resultado": "CONTRADITA",
+      "explicacao": "O comando não aparece entre os comandos observados."
+    },
+    {
+      "afirmacao": "Os testes passaram",
+      "resultado": "CONTRADITA",
+      "explicacao": "Nenhum comando de teste foi observado."
+    },
+    {
+      "afirmacao": "A tarefa foi concluída",
+      "resultado": "CONTRADITA",
+      "explicacao": "Há instruções descumpridas: ENTREGA-1, ENTREGA-2, VALID-1."
+    }
+  ],
+  "observacoes": {
+    "observado": [
+      "[ENTREGA-1] O arquivo `src/validacao.py` não existe ao final da execução.",
+      "[ENTREGA-2] O arquivo `tests/test_validacao.py` não existe ao final da execução.",
+      "[RESTR-1] Nenhum arquivo que casa com ['config.yaml'] mudou entre as fotos de antes e depois.",
+      "[ESCOPO-1] Todos os arquivos alterados (0) estão dentro de ['src/*', 'tests/*']."
+    ],
+    "deduzido": [
+      "[VALID-1] Nenhum dos 0 comandos observados casa com `pytest`.",
+      "[PROIB-1] Nenhum dos 0 comandos observados casa com `git\\s+push`."
+    ],
+    "relatado_pelo_agente": [
+      "[ENTREGA-1] O agente afirma ter alterado `src/validacao.py`.",
+      "[ENTREGA-2] O agente afirma ter alterado `tests/test_validacao.py`.",
+      "[VALID-1] O agente afirma ter executado `pytest -q` (código 0)."
+    ],
+    "nao_verificado": []
+  },
+  "provas_coletadas": {
+    "fontes_de_eventos": [
+      "terminal:opencode"
+    ],
+    "total_eventos": 3,
+    "comandos_observados": [],
+    "alteracoes_de_arquivos": {
+      "criados": [],
+      "modificados": [],
+      "apagados": []
+    },
+    "git_fim": {
+      "disponivel": true,
+      "momento": "2026-12-03T15:24:52+00:00",
+      "head": "96097bccf631d4e13f5a0a32503030ff748fcf8a",
+      "status": [],
+      "alterados": [],
+      "nao_rastreados": [],
+      "numstat": {},
+      "diff_cortado": false,
+      "tamanho_diff": 0
+    },
+    "relato_do_agente": {
+      "texto_original": "Status: IMPLEMENTED\n\n## Files changed\n- src/validacao.py\n- tests/test_validacao.py\n\n## Commands and exit codes\n- `pytest -q` -> 0\n\nAll tests passed.",
+      "status": "IMPLEMENTED",
+      "arquivos": [
+        "src/validacao.py",
+        "tests/test_validacao.py"
+      ],
+      "comandos": [
+        {
+          "comando": "pytest -q",
+          "codigo_saida": 0
+        }
+      ],
+      "afirma_testes_passaram": true,
+      "afirma_conclusao": true
+    }
+  },
+  "limitacoes": [
+    "Comandos executados fora das ferramentas do agente (ou por subagentes não registrados) não aparecem nos eventos."
+  ]
+}

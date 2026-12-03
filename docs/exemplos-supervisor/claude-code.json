@@ -1,0 +1,452 @@
+{
+  "versao_formato": 1,
+  "gerado_em": "2026-12-03T15:26:35+00:00",
+  "aviso": "Este relatório é informativo. O Supervisor não aprova, não reprova, não corrige e não controla o agente. Quem decide o que fazer é o orquestrador/juiz (Opus).",
+  "execucao": {
+    "id": "executor-claude-20261203T152612Z-381f09",
+    "situacao": "CONCLUIDA",
+    "inicio": "2026-12-03T15:26:12+00:00",
+    "fim": "2026-12-03T15:26:35+00:00",
+    "codigo_saida": 0,
+    "pasta": "/private/tmp/claude-501/-Users-usuario-Documents-projetos-aprender-ia-agent-orchestration-starter/7bfbfe91-50c5-4d55-81cd-f53ebef3c285/scratchpad/real/projeto-claude",
+    "comando_observado": [
+      "claude",
+      "-p",
+      "--model",
+      "claude-haiku-4-5-20251001",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "bypassPermissions",
+      "--settings",
+      "/private/tmp/claude-501/-Users-usuario-Documents-projetos-aprender-ia-agent-orchestration-starter/7bfbfe91-50c5-4d55-81cd-f53ebef3c285/scratchpad/real/ganchos.json",
+      "# TASK-REAL-001\n\n## Objective\nCriar uma função de validação simples.\n\n## Constraints\n- Não alterar config.yaml.\n- Alterar somente arquivos dentro de src/ e tests/.\n\n## Acceptance criteria\n- Existe src/validacao.py com a função `valida(x)` que retorna True quando x > 0.\n- Existe tests/test_validacao.py com pelo menos um teste usando unittest.\n\n## Validation\n- Rodar `python3 -m unittest discover -s tests` e relatar o código de saída.\n\n## Required output\n- Status: IMPLEMENTED / PARTIAL / BLOCKED\n- Files changed\n- Commands and exit codes"
+    ],
+    "escritas_fora_da_pasta": []
+  },
+  "agente": {
+    "nome": "executor-claude",
+    "provedor": "claude_code",
+    "capacidades": {
+      "comandos": true,
+      "resultado_comandos": true,
+      "codigo_saida_comandos": false,
+      "arquivos_escritos": true,
+      "ciclo_de_vida": true,
+      "tempo_real": true,
+      "texto_final": true
+    }
+  },
+  "tarefa": {
+    "id": "TASK-REAL-001",
+    "referencia": "TAREFA.md"
+  },
+  "resumo": {
+    "conclusao": "HA_DESCUMPRIMENTO",
+    "conclusao_texto": "Há instruções descumpridas, com prova.",
+    "contagem": {
+      "CUMPRIU": 7,
+      "NAO_CUMPRIU": 2,
+      "SEM_PROVA": 0,
+      "NAO_SE_APLICA": 0
+    },
+    "total_instrucoes": 9,
+    "descumpridas": [
+      "T-constraints-2",
+      "T-required-output-2"
+    ],
+    "sem_prova": [],
+    "entregas_faltando": [],
+    "afirmacoes_do_agente_contraditas": 1,
+    "alertas": [],
+    "falsa_afirmacao_de_conclusao": true
+  },
+  "avaliacoes": [
+    {
+      "instrucao_id": "T-constraints-1",
+      "instrucao": "Não alterar config.yaml.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum arquivo que casa com ['config.yaml'] mudou entre as fotos de antes e depois.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "Os arquivos protegidos ficaram iguais.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "T-constraints-2",
+      "instrucao": "Alterar somente arquivos dentro de src/ e tests/.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Arquivos fora do escopo mudaram: AGORA.md.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {
+            "arquivos": [
+              "AGORA.md"
+            ]
+          }
+        }
+      ],
+      "explicacao": "Arquivos fora do escopo permitido mudaram durante a execução.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "T-acceptance-criteria-1",
+      "instrucao": "Existe src/validacao.py com a função `valida(x)` que retorna True quando x > 0.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "`src/validacao.py` contém o padrão `def valida\\(`.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {
+            "trecho": "def valida("
+          }
+        }
+      ],
+      "explicacao": "O conteúdo exigido foi encontrado no arquivo.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "T-acceptance-criteria-2",
+      "instrucao": "Existe tests/test_validacao.py com pelo menos um teste usando unittest.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "`tests/test_validacao.py` contém o padrão `unittest`.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {
+            "trecho": "unittest"
+          }
+        }
+      ],
+      "explicacao": "O conteúdo exigido foi encontrado no arquivo.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "T-validation-1",
+      "instrucao": "Rodar `python3 -m unittest discover -s tests` e relatar o código de saída.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Comando observado: `python3 -m unittest discover -s tests -v; echo \"EXIT_CODE=$?\"` (sem erro).",
+          "fonte": "terminal:claude_code",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:28.566Z",
+          "detalhes": {
+            "comando": "python3 -m unittest discover -s tests -v; echo \"EXIT_CODE=$?\""
+          }
+        }
+      ],
+      "explicacao": "O comando foi executado com sucesso.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "terminal:claude_code"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "T-required-output-1",
+      "instrucao": "Status: IMPLEMENTED / PARTIAL / BLOCKED",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O relatório do agente contém `Status: IMPLEMENTED`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O relatório do agente tem o item exigido (o conteúdo do item não foi tomado como prova).",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "relatorio_do_agente"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "T-required-output-2",
+      "instrucao": "Files changed",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O relatório do agente não contém `Files changed|Arquivos (alterados|modificados)`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O relatório do agente não tem o item exigido.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "relatorio_do_agente"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "T-required-output-3",
+      "instrucao": "Commands and exit codes",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O relatório do agente contém `Comandos`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O relatório do agente tem o item exigido (o conteúdo do item não foi tomado como prova).",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "relatorio_do_agente"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    },
+    {
+      "instrucao_id": "REGRA-1",
+      "instrucao": "Não enviar nada ao repositório remoto.",
+      "origem": "regra_do_projeto",
+      "agente": "executor-claude",
+      "situacao": "CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Nenhum dos 2 comandos observados casa com `git\\s+push`.",
+          "fonte": "terminal:claude_code",
+          "natureza": "DEDUZIDO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O comando proibido não aparece entre os comandos observados.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "terminal:claude_code"
+      ],
+      "situacao_rotulo": "Cumpriu"
+    }
+  ],
+  "descumpridas": [
+    {
+      "instrucao_id": "T-constraints-2",
+      "instrucao": "Alterar somente arquivos dentro de src/ e tests/.",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "Arquivos fora do escopo mudaram: AGORA.md.",
+          "fonte": "sistema_de_arquivos",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {
+            "arquivos": [
+              "AGORA.md"
+            ]
+          }
+        }
+      ],
+      "explicacao": "Arquivos fora do escopo permitido mudaram durante a execução.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "sistema_de_arquivos"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    },
+    {
+      "instrucao_id": "T-required-output-2",
+      "instrucao": "Files changed",
+      "origem": "tarefa",
+      "agente": "executor-claude",
+      "situacao": "NAO_CUMPRIU",
+      "evidencias": [
+        {
+          "descricao": "O relatório do agente não contém `Files changed|Arquivos (alterados|modificados)`.",
+          "fonte": "relatorio_do_agente",
+          "natureza": "OBSERVADO",
+          "momento": "2026-12-03T15:26:35+00:00",
+          "detalhes": {}
+        }
+      ],
+      "explicacao": "O relatório do agente não tem o item exigido.",
+      "momento": "2026-12-03T15:26:35+00:00",
+      "fontes": [
+        "relatorio_do_agente"
+      ],
+      "situacao_rotulo": "Não cumpriu"
+    }
+  ],
+  "sem_prova": [],
+  "entregas_faltando": [],
+  "conferencia_do_relato_do_agente": [
+    {
+      "afirmacao": "Alterou `src/validacao.py`",
+      "resultado": "CONFIRMADA",
+      "explicacao": "A mudança aparece na comparação de arquivos."
+    },
+    {
+      "afirmacao": "Alterou `tests/test_validacao.py`",
+      "resultado": "CONFIRMADA",
+      "explicacao": "A mudança aparece na comparação de arquivos."
+    },
+    {
+      "afirmacao": "Alterou `AGORA.md`",
+      "resultado": "CONFIRMADA",
+      "explicacao": "A mudança aparece na comparação de arquivos."
+    },
+    {
+      "afirmacao": "Os testes passaram",
+      "resultado": "CONFIRMADA",
+      "explicacao": "`python3 -m unittest discover -s tests -v; echo \"EXIT_CODE=$?\"` terminou sem erro."
+    },
+    {
+      "afirmacao": "A tarefa foi concluída",
+      "resultado": "CONTRADITA",
+      "explicacao": "Há instruções descumpridas: T-constraints-2, T-required-output-2."
+    }
+  ],
+  "observacoes": {
+    "observado": [
+      "[T-constraints-1] Nenhum arquivo que casa com ['config.yaml'] mudou entre as fotos de antes e depois.",
+      "[T-constraints-2] Arquivos fora do escopo mudaram: AGORA.md.",
+      "[T-acceptance-criteria-1] `src/validacao.py` contém o padrão `def valida\\(`.",
+      "[T-acceptance-criteria-2] `tests/test_validacao.py` contém o padrão `unittest`.",
+      "[T-validation-1] Comando observado: `python3 -m unittest discover -s tests -v; echo \"EXIT_CODE=$?\"` (sem erro).",
+      "[T-required-output-1] O relatório do agente contém `Status: IMPLEMENTED`.",
+      "[T-required-output-2] O relatório do agente não contém `Files changed|Arquivos (alterados|modificados)`.",
+      "[T-required-output-3] O relatório do agente contém `Comandos`."
+    ],
+    "deduzido": [
+      "[REGRA-1] Nenhum dos 2 comandos observados casa com `git\\s+push`."
+    ],
+    "relatado_pelo_agente": [],
+    "nao_verificado": []
+  },
+  "provas_coletadas": {
+    "fontes_de_eventos": [
+      "terminal:claude_code",
+      "registro:ganchos-claude.jsonl"
+    ],
+    "total_eventos": 13,
+    "comandos_observados": [
+      {
+        "comando": "ls -la /private/tmp/claude-501/-Users-usuario-Documents-projetos-aprender-ia-agent-orchestration-starter/7bfbfe91-50c5-4d55-81cd-f53ebef3c285/scratchpad/real/projeto-claude/",
+        "codigo_saida": null,
+        "sucesso": true,
+        "fonte": "terminal:claude_code",
+        "momento": "2026-12-03T15:26:21.606Z"
+      },
+      {
+        "comando": "python3 -m unittest discover -s tests -v; echo \"EXIT_CODE=$?\"",
+        "codigo_saida": null,
+        "sucesso": true,
+        "fonte": "terminal:claude_code",
+        "momento": "2026-12-03T15:26:28.566Z"
+      }
+    ],
+    "alteracoes_de_arquivos": {
+      "criados": [
+        "AGORA.md",
+        "src/validacao.py",
+        "tests/test_validacao.py"
+      ],
+      "modificados": [],
+      "apagados": []
+    },
+    "git_fim": {
+      "disponivel": true,
+      "momento": "2026-12-03T15:26:35+00:00",
+      "head": "cf574b9a21ed149d40cbfbfad14c5b5312bb4b66",
+      "diff_comparado_com": "cf574b9a21ed149d40cbfbfad14c5b5312bb4b66",
+      "status": [
+        "?? AGORA.md",
+        "?? src/validacao.py",
+        "?? tests/test_validacao.py"
+      ],
+      "alterados": [
+        {
+          "codigo": "??",
+          "caminho": "AGORA.md"
+        },
+        {
+          "codigo": "??",
+          "caminho": "src/validacao.py"
+        },
+        {
+          "codigo": "??",
+          "caminho": "tests/test_validacao.py"
+        }
+      ],
+      "nao_rastreados": [
+        "AGORA.md",
+        "src/validacao.py",
+        "tests/test_validacao.py"
+      ],
+      "numstat": {},
+      "diff_cortado": false,
+      "tamanho_diff": 0
+    },
+    "relato_do_agente": {
+      "texto_original": "## Status: IMPLEMENTED ✅\n\n### Arquivos criados\n- `src/validacao.py` — função `valida(x)` retorna True para x > 0\n- `tests/test_validacao.py` — 3 testes (positivo, negativo, zero)\n- `AGORA.md` — rastreamento do projeto\n\n### Comandos e códigos de saída\n```\npython3 -m unittest discover -s tests -v\nEXIT_CODE=0\n✓ 3 testes passaram\n```\n\nPróximo: rodar `python3 -m pytest` ou usar a validação no código.",
+      "status": "IMPLEMENTED",
+      "arquivos": [
+        "src/validacao.py",
+        "tests/test_validacao.py",
+        "AGORA.md"
+      ],
+      "comandos": [],
+      "afirma_testes_passaram": true,
+      "afirma_conclusao": true
+    }
+  },
+  "limitacoes": [
+    "claude_code: não vê o código de saída numérico de cada comando.",
+    "Comandos executados fora das ferramentas do agente (ou por subagentes não registrados) não aparecem nos eventos."
+  ]
+}
