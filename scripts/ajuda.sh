@@ -19,6 +19,7 @@ ARQUIVOS
 - tasks/: tarefas e pareceres do juiz.
 
 COMANDOS DO TERMINAL
+- bash scripts/trocar-modelo.sh [<papel> <modelo>]: mostra ou troca o modelo de cada papel do modo kit. No Claude: /trocarmodelo executor v4-pro.
 - bash scripts/modo-trabalho.sh [direto|kit]: mostra ou troca o modo de trabalho (direto = a IA da sessão faz tudo sozinha; kit = orquestrador, juiz e executores). No Claude: /devkitgabriel direto ou /devkitgabriel kit.
 - bash scripts/instalar-kit.sh --atualizar <pasta>: atualiza um projeto com a versão nova do kit.
 - bash scripts/instalar-skill.sh <pasta-da-skill>: instala uma skill nova para todas as IAs.
