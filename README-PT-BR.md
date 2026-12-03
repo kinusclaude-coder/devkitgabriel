@@ -47,6 +47,7 @@ Os nomes dos modelos são identificadores lógicos. O pacote não presume que to
 - **Como responder:** o `AGENTS.md` traz o "Explicador Claro", que vale para todas as respostas, em qualquer IA.
 - **`AGENTS.md` com duas partes:** o bloco do kit (entre `<!-- kit:inicio -->` e `<!-- kit:fim -->`), que o `--atualizar` substitui, e "Regras próprias deste projeto", que nunca é mexida.
 - **`/trocarmodelo`** mostra quem faz cada papel no modo kit e troca o modelo: `/trocarmodelo executor v4-pro` (basta um pedaço único do nome). Qualquer papel pode ser Claude, Codex (`codex`) ou um modelo do OpenCode; o orquestrador só Claude, e trocar o orquestrador grava o modelo das próximas sessões em `.claude/settings.json`. Os papéis são chamados por `scripts/chamar-papel.sh <papel> <pacote>`, que usa o modelo configurado e diz ao chamado quem ele é.
+- **`/relatorio`** soma tokens e custos por modelo e papel neste projeto (Claude, OpenCode, Codex e Jev). Aceita `desde AAAA-MM-DD` e `salvar` (grava em `docs/relatorios/`).
 - **`/ajudadevkit`** lista todos os atalhos, arquivos e comandos do kit e para que serve cada um.
 - Executores chamados com pacote de tarefa não mexem em `AGORA.md` nem em `handoff/`.
 - **Skills universais:** ficam em `.agents/skills/` (Codex e OpenCode leem sozinhos); o Claude Code usa atalhos em `.claude/skills/`; o `AGENTS.md` traz a lista para qualquer outra IA. Instalar uma skill nova: `scripts/instalar-skill.sh <pasta-da-skill>`.

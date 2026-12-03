@@ -79,7 +79,7 @@ fi
 for skill in "$KIT"/.agents/skills/*/; do
   kit "${skill%/}" ".agents/skills/$(basename "$skill")"
 done
-for script in checkpoint.sh qual-modo.sh provar-modo.sh run_opencode_task.sh jev-decidir.mjs instalar-kit.sh agora.sh instalar-skill.sh ajuda.sh modo-trabalho.sh trocar-modelo.sh chamar-papel.sh; do
+for script in checkpoint.sh qual-modo.sh provar-modo.sh run_opencode_task.sh jev-decidir.mjs instalar-kit.sh agora.sh instalar-skill.sh ajuda.sh modo-trabalho.sh trocar-modelo.sh chamar-papel.sh relatorio.py; do
   kit "$KIT/scripts/$script" "scripts/$script"
 done
 
