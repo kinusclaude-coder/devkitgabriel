@@ -2,7 +2,7 @@
 
 Este repositório é o **kit**, não um projeto. Ele instala, em qualquer pasta de projeto, um jeito de trabalhar com várias IAs: regras únicas para todas, papéis (orquestrador, juiz, executor, corretor), roteiro de trabalho, skills universais, modo TDAH e um Supervisor que confere se as instruções foram cumpridas.
 
-- Responda em português do Brasil, em linguagem simples.
+- Responda em português do Brasil, seguindo a seção "Como responder" de `templates/projeto/AGENTS.md` (vale para todas as respostas).
 
 ## Se o usuário quer usar o kit num projeto
 

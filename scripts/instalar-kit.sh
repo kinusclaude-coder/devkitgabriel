@@ -79,7 +79,7 @@ fi
 for skill in "$KIT"/.agents/skills/*/; do
   kit "${skill%/}" ".agents/skills/$(basename "$skill")"
 done
-for script in checkpoint.sh qual-modo.sh provar-modo.sh run_opencode_task.sh jev-decidir.mjs instalar-kit.sh agora.sh instalar-skill.sh ajuda.sh; do
+for script in checkpoint.sh qual-modo.sh provar-modo.sh run_opencode_task.sh jev-decidir.mjs instalar-kit.sh agora.sh instalar-skill.sh ajuda.sh modo-trabalho.sh; do
   kit "$KIT/scripts/$script" "scripts/$script"
 done
 
@@ -100,6 +100,20 @@ if [ ! -e "$DESTINO/AGORA.md" ]; then     # modo TDAH
 fi
 find "$DESTINO/supervisor" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
 
+# AGENTS.md: com --atualizar, troca só o bloco do kit (entre <!-- kit:inicio --> e <!-- kit:fim -->)
+if [ "$ATUALIZAR" = 1 ] && [ -f "$DESTINO/AGENTS.md" ]; then
+  python3 - "$MODELO/AGENTS.md" "$DESTINO/AGENTS.md" <<'PYKIT'
+import re, sys
+modelo, alvo = open(sys.argv[1], encoding="utf-8").read(), open(sys.argv[2], encoding="utf-8").read()
+padrao = re.compile(r"<!-- kit:inicio.*?<!-- kit:fim -->", re.S)
+novo = padrao.search(modelo).group(0)
+if padrao.search(alvo):
+    open(sys.argv[2], "w", encoding="utf-8").write(padrao.sub(lambda _: novo, alvo))
+    print("[kit] AGENTS.md: bloco do kit atualizado; regras próprias do projeto mantidas.")
+else:
+    print("[kit] AVISO: AGENTS.md sem as marcas <!-- kit:inicio --> / <!-- kit:fim -->; não mexi. Compare com templates/projeto/AGENTS.md.", file=sys.stderr)
+PYKIT
+fi
 (cd "$DESTINO" && bash scripts/instalar-skill.sh --indice) | sed 's/^/[kit] /'
 
 echo "[kit] Pasta: $DESTINO"

@@ -43,6 +43,9 @@ Os nomes dos modelos são identificadores lógicos. O pacote não presume que to
 - **`CLAUDE.md`** tem só a linha `@AGENTS.md`. Ele precisa existir assim: se houver um `CLAUDE.md` comum, o Claude ignora o `AGENTS.md`.
 - **`AGORA.md`** (modo TDAH): próximo passo de até 2 minutos, onde parei, placar do feito. Quem trabalha lê ao começar e atualiza ao parar.
 - **`/devkitgabriel`** (Claude Code) começa o dia: mostra o modo da sessão e o `AGORA.md`. Pode vir com pedido: `/devkitgabriel implemente a tarefa X`.
+- **Modo de trabalho:** `/devkitgabriel direto` devolve o controle à IA da sessão (Claude, Codex ou OpenCode trabalham sozinhos, sem orquestrador, juiz, executores nem Jev); `/devkitgabriel kit` volta ao esquema completo. Fica gravado em `config/modo-trabalho` e vale para todas as IAs.
+- **Como responder:** o `AGENTS.md` traz o "Explicador Claro", que vale para todas as respostas, em qualquer IA.
+- **`AGENTS.md` com duas partes:** o bloco do kit (entre `<!-- kit:inicio -->` e `<!-- kit:fim -->`), que o `--atualizar` substitui, e "Regras próprias deste projeto", que nunca é mexida.
 - **`/ajudadevkit`** lista todos os atalhos, arquivos e comandos do kit e para que serve cada um.
 - Executores chamados com pacote de tarefa não mexem em `AGORA.md` nem em `handoff/`.
 - **Skills universais:** ficam em `.agents/skills/` (Codex e OpenCode leem sozinhos); o Claude Code usa atalhos em `.claude/skills/`; o `AGENTS.md` traz a lista para qualquer outra IA. Instalar uma skill nova: `scripts/instalar-skill.sh <pasta-da-skill>`.
