@@ -8,6 +8,27 @@ bash ~/devkitgabriel/scripts/instalar-kit.sh ~/caminho/do/meu-projeto
 ```
 
 Depois, abra o projeto com qualquer IA (Claude Code, Codex, OpenCode). Todas leem o `AGENTS.md` do projeto. No Claude Code, comece com `/devkitgabriel`; para lembrar os atalhos, `/ajudadevkit`.
+### Atalho no terminal (opcional)
+
+Cole no fim do `~/.zshrc` (ajuste `DEVKIT_DIR` para onde você clonou o kit) e abra um terminal novo:
+
+```bash
+DEVKIT_DIR="$HOME/devkitgabriel"
+devkit() {
+  case "${1:-}" in
+    atualizar)
+      git -C "$DEVKIT_DIR" pull -q --ff-only 2>/dev/null || echo "[devkit] Não consegui baixar a versão nova."
+      bash "$DEVKIT_DIR/scripts/instalar-kit.sh" --atualizar "${2:-.}" ;;
+    *)
+      local alvo="${1:-.}"; mkdir -p "$alvo" || return 1
+      git -C "$alvo" rev-parse --is-inside-work-tree >/dev/null 2>&1 || git -C "$alvo" init -q
+      bash "$DEVKIT_DIR/scripts/instalar-kit.sh" "$alvo" ;;
+  esac
+}
+```
+
+Depois: `devkit` (instala na pasta atual), `devkit ~/projetos/novo` (cria a pasta e instala) e `devkit atualizar` (baixa o kit novo e atualiza a pasta atual).
+
 Para atualizar um projeto quando o kit mudar: `git -C ~/devkitgabriel pull` e `bash ~/devkitgabriel/scripts/instalar-kit.sh --atualizar ~/caminho/do/meu-projeto`.
 
 ---

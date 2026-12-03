@@ -11,6 +11,12 @@ for f in "$ROOT"/.agents/skills/*/SKILL.md; do
 done
 cat <<'TXT'
 
+COMEÇAR UM PROJETO NOVO (pasta vazia)
+- devkit [pasta]: cria a estrutura do kit na pasta (padrão: a pasta atual) e faz git init se faltar.
+- devkit atualizar [pasta]: baixa a versão nova do kit do GitHub e atualiza a pasta.
+- Sem o atalho devkit: bash <pasta-do-kit>/scripts/instalar-kit.sh <pasta>.
+- O atalho devkit vem do ~/.zshrc (veja "Atalho no terminal" no README do kit).
+
 ARQUIVOS
 - AGORA.md: próximo passo de até 2 minutos, onde parei e o que já foi feito (modo TDAH).
 - AGENTS.md: regras do projeto para qualquer IA (o CLAUDE.md só aponta para ele).
